@@ -268,6 +268,10 @@ class GameEngine:
             self.play_time += self.delta_time
             self._check_auto_save()
         
+        # Background music follows what the player is doing
+        from src.audio.music_director import music_director
+        music_director.update(self.delta_time, self)
+
         # Update mission system
         self.mission_manager.update(self)
 

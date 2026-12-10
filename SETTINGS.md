@@ -102,7 +102,7 @@ Settings are stored in `settings.json` in the game directory (or an OS-appropria
 
 ## Audio Settings
 
-Master, SFX, and Music volume sliders (Settings > Audio) apply immediately to the sound system - see `src/audio/sound_manager.py`.
+Master, SFX, and Music volume sliders (Settings > Audio) apply immediately to the sound system - see `src/audio/sound_manager.py`. The Music slider sets the background music loops and the jingles; at zero the music is silent.
 
 ## Difficulty Settings
 

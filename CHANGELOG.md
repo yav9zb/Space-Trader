@@ -1,5 +1,11 @@
 # Changelog
 
+## Beta 29
+
+### Added
+- **Background music.** The game now has three looping tracks that follow what you are doing. A calm track plays in the menus and on every docked screen, a steady, open one plays while you fly, and a tense, driving one takes over while a pirate is hunting you, then fades back a few seconds after the threat is gone. Tracks fade into each other rather than cutting, the music sits back for a moment when a jingle plays, goes quiet on the game-over screen, and keeps playing through the pause menu. The Music Volume slider in Settings > Audio controls it (turn it to zero to switch it off).
+- The tracks are original to the project: they are synthesised by `scripts/generate_music.py`, which anyone can re-run to regenerate them, so they carry no third-party licence.
+
 ## Beta 28
 
 ### Fixed
