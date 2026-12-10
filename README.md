@@ -1,95 +1,54 @@
 # Space Trader
 
-**🚧 Beta** - this is a pre-release build. Core gameplay is complete and stable (146 automated tests, full manual playthrough verification), but expect rough edges. See [Known Issues / Beta Notes](#known-issues--beta-notes) below, and please [open an issue](https://github.com/yav9zb/Space-Trader/issues) for anything you run into.
+A 2D space trading and exploration game with a story. Haul cargo between stations, fight pirates, build a base that works while you fly, and follow a dead trader's coded ledger across a procedurally generated galaxy. Built with Python and pygame; runs on macOS, Windows and Linux.
 
-A 2D space trading simulation game built with Python and Pygame. Navigate through a procedurally generated universe, dock with stations, trade commodities, complete missions, and survive in a hostile galaxy filled with hazards and enemies.
+**Status: beta.** The whole game is playable from first launch to the ending, and it is covered by over a thousand automated tests, but it is still being tuned. Expect rough edges and please [open an issue](https://github.com/yav9zb/Space-Trader/issues) for anything you hit.
 
-## Features
+| | |
+|---|---|
+| ![Flying](docs/screenshots/flight.png) | ![Trading](docs/screenshots/trading.png) |
+| ![The story](docs/screenshots/story.png) | ![Your base](docs/screenshots/base.png) |
 
-### Currently Implemented ✅
+## Play it
 
-#### Core Systems
-- **Ship Movement**: Smooth physics-based ship control with thrust, rotation, and momentum
-- **Camera System**: Multiple camera modes (Centered, Smooth, Deadzone) with configurable settings  
-- **Procedural Universe**: Infinite chunk-based universe generation with stations, planets, and debris
-- **Collision Detection**: Accurate collision system between ships and space objects
-- **Save/Load System**: Persistent game state with autosave and multiple save slots
-- **Settings System**: Comprehensive settings with JSON persistence and in-game configuration
-- **Debug Mode**: Toggle-able debug overlay with performance metrics and object information
+Download the latest build for your system from the [Releases page](https://github.com/yav9zb/Space-Trader/releases), unzip it, and run it. No Python needed.
 
-#### Universe & Environment
-- **Station Types**: Multiple station types (Trading, Military, Mining, Research, Shipyard) with unique appearances
-- **Planet Generation**: Varied planet types with procedural features and atmosphere effects
-- **Hazard System**: Dangerous asteroids, black holes, and environmental hazards
-- **Debris Field**: Space debris affected by gravitational forces
+- **macOS:** open `Space Trader.app`. The builds are not code-signed, so if macOS refuses to open it, right-click the app and choose Open.
+- **Windows:** run `Space Trader.exe` from the unzipped folder. If SmartScreen warns about an unknown publisher, choose More info, then Run anyway.
+- **Linux:** run the `Space Trader` executable from the unzipped folder.
 
-#### Docking & Trading
-- **Docking System**: Complete station docking with approach detection, visual feedback, and state management
-- **Trading Interface**: Buy/sell commodities with dynamic market pricing
-- **Commodity System**: 15+ commodities across 5 categories (Food, Metals, Technology, Energy, Consumer)
-- **Market Dynamics**: Station-specific pricing and supply/demand mechanics
+Only the macOS build has been played by hand on a real machine so far. The Windows and Linux builds pass the automated build and tests but have had far less real-world use, so reports from those systems are especially welcome.
 
-#### Mission System
-- **9 Mission Types**: Delivery, Trading Contracts, Supply Runs, Emergency Delivery, Exploration, Escort (guard a trader past a pirate ambush), Bounty (hunt a named pirate captain), Smuggling Run (move contraband without being inspected), and Liberation (destroy a pirate stronghold to free a region)
-- **Mission Generation**: Dynamic mission creation based on station types and universe state
-- **Mission Tracking**: Progress tracking, time limits, and completion rewards
-- **Mission Cargo**: Special tracking for mission-related commodities
+## Your first ten minutes
 
-#### Combat System
-- **Enemy Ships**: 4 types of bandit ships (Scout, Fighter, Heavy, Boss) with unique AI behaviors
-- **Combat Hazards**: Destructible asteroids, radioactive zones, explosive asteroids, black holes
-- **Weapon System**: 4 weapon types (Laser, Plasma, Missile, Railgun) with different characteristics
-- **Ship Destruction**: Respawn system with progress penalties
-- **Enemy AI**: Distance-based pursuit, state machine behaviors, hazard avoidance
+(Keys shown are the default right-handed scheme; the Controls table below lists both.)
 
-#### Ship Systems
-- **Upgrade System**: 5 upgrade categories (Cargo, Engine, Hull, Scanner, Stealth) with 4 tiers each
-- **Afterburner**: Temporary speed boost with fuel cost, cooldown, and an emergency-fuel fallback mode
-- **Cloaking System**: Stealth mechanics with effectiveness, duration, and cooldown
-- **Repair System**: Station repairs, emergency kits, and auto-repair when docked
-- **Enhanced HUD**: Comprehensive status display, navigation info, and system indicators
+1. Start a new game. You begin in a safe starting area with a small ship, 1,000 credits and a station close by.
+2. Fly up to a station and slow down. You dock automatically at a safe speed (or press the dock key).
+3. Open Trading (T) and buy goods that are cheap here. Open the Mission Board (M) for easy early money: deliveries and exploration contracts.
+4. Dock at another station and sell. Different stations pay different prices, so watch the margins.
+5. Dock at the station with Dock Master Hale and press Talk (N). That starts the story campaign and your first missions.
+6. Spend profits on upgrades (U) and, when you can afford 4,000 credits, found a base with B in open space.
 
-#### Base Building
-- **Found a Base**: press B in open space (away from stations, with 4,000 credits) to found a base. It starts with a command center and a small starter kit
-- **Build It Up**: pay for power generators, storage, mining facilities, refineries and factories with your credits plus goods you haul to the base. Modules take time to build and need power
-- **It Runs Itself**: mining makes metal ore, a refinery turns ore into electronics, a factory turns electronics and ore into machinery, all while you fly. Collect the goods from the Storage tab and sell them at a station
-- **Raids and Turrets**: pirates raid bases that have something built, and bigger bases draw bigger raids. Build turrets to shoot them down; a raid that gets through steals goods and knocks modules out until they mend. Fly in to help, or let the turrets handle it while you are away
-- **Service Bay**: a base module that refuels and repairs your ship while you are near the base, using the base's own fuel cells and machinery
-- **Trade Hub**: a base module that buys the base's goods for credits, so you can sell what it makes without hauling it to a station
-- **Saved With The Game**: up to three bases, shown on the radar
+Onboarding hints appear the first time you meet each system and can be dismissed.
 
-#### Difficulty & Accessibility
-- **5 Difficulty Levels**: Peaceful, Easy, Normal, Hard, and Extreme, scaling hazard frequency, enemy spawns, damage, mission time/rewards, and repair/upgrade costs
-- **Permadeath Mode**: Extreme difficulty ends the run permanently on ship destruction instead of respawning
-- **Two Control Schemes**: Right-handed (WASD) and left-handed (arrow keys), switchable anytime in Settings
+## What is in the game
 
-#### Audio
-- **Sound Effects**: Weapon fire per weapon type, explosions, docking/undocking, engine thrust and afterburner loops, cloak activation, low-hull alerts, and UI feedback
-- **Music Stingers**: Mission-complete and game-over cues
-- **Volume Controls**: Master/SFX/Music sliders in Settings
+**Trading and exploration.** An endless procedurally generated universe of Trading, Military, Mining, Research and Shipyard stations, planets, asteroid fields, debris and black holes. More than 15 commodities with prices that differ by station and drift over time, plus regional events (pirate raids, shortages, embargoes) that move markets.
 
-#### Factions, Reputation and Story
-- **Factions**: Space is divided into Trade Guild, Independent, and Pirate Territory sectors, shown in the Navigation HUD, with different trader and bandit density. The starting area is always safe.
-- **Reputation and Ranks**: Overall reputation (Rookie to Legend) gates the top tier of ship upgrades; separate standing with each faction gates some missions and adjusts upgrade prices.
-- **Neutral Traders**: Unarmed ships fly between stations. Attacking one plunders credits but costs reputation.
-- **Patrols, Hostility and Contraband**: Guild patrols hunt bandits and can be called as backup at Captain rank; at -60 standing a faction's patrols attack you and its stations bar you. Trade Guild stations inspect for contraband; pirate markets pay a premium for it. Market events (raids, shortages, embargoes) move prices regionally.
-- **Station Contacts**: Named characters wait at some stations; dock and press the Talk key to start a conversation. The Logbook (pause menu) tracks the story, contacts you have met, and faction standing. A full story campaign is playable: talk to Dock Master Hale to begin.
+**A story campaign.** A prologue and four acts across 16 missions and six named contacts: the ledger, the Guild's secret, a border war, and the signal at the edge of the map. You choose between exposing the Guild, joining it, or staying independent, and the game has six different endings. Finish it and carry a legacy perk into New Game+. The Logbook in the pause menu tracks the story, the people you have met, and your standing with each faction.
 
-#### User Interface
-- **Minimap**: Real-time minimap showing nearby objects and ship position
-- **Large Map**: Detailed universe overview with station locations
-- **Enhanced HUD**: Multi-panel interface with ship stats, navigation, and mission info
-- **Multiple Screens**: Trading, upgrades, missions, base construction, settings, save/load interfaces
+**Missions.** Nine mission types: delivery, trading contracts, supply runs, emergency delivery, exploration, escort, bounty, smuggling and liberation (destroy a pirate stronghold to free a region). Reputation (Rookie to Legend) and separate standing with each faction decide what you are offered.
 
-### Planned Features 📋
+**Factions and consequences.** The Trade Guild, Independents and Pirate Territory control different sectors with different prices, patrols and dangers. Guild stations inspect for contraband; pirate markets pay a premium for it. Anger a faction far enough and its stations bar you and its patrols attack on sight. Borders can change permanently as you play.
 
-- **Advanced AI**: Improved enemy tactics and faction-based behaviors
-- **Multiplayer**: Cooperative and competitive multiplayer modes
-- **Story Campaign**: A prologue and four acts (the ledger, the Guild's secret, a border war, and the signal) across 16 missions and six contacts, with six endings depending on your choices
-- **New Game+**: Finish the campaign and carry one legacy perk into your next game
-- **Achievements**: 19 achievements tracked across games and listed in the Logbook
-- **Objective pointer**: an arrow around your ship points at the current mission's destination
-- **Visual Effects**: Enhanced explosions, particle systems, and environmental effects
+**Combat.** Four pirate types (Scout, Fighter, Heavy, Boss) with their own AI, four weapons (Laser, Plasma, Missile, Railgun), destructible asteroids, radiation zones and black holes. Guild patrols hunt bandits and a Captain can call them in as backup.
+
+**Your ship.** Five upgrade lines (Cargo, Engine, Hull, Scanner, Stealth) with four tiers each, an afterburner, a cloak, and repairs at stations.
+
+**Your own base.** Found a base in open space and build power generators, storage, mining facilities, refineries, factories, turrets, a Service Bay and a Trade Hub. It mines, refines and manufactures on its own while you fly. Pirates raid it and turrets defend it; a Service Bay refuels and repairs your ship; a Trade Hub sells the base's goods for credits. Up to three bases, all saved with the game.
+
+**Options.** Five difficulty levels from Peaceful to Extreme (Extreme is permadeath), two control schemes (right-handed WASD or left-handed arrows), adjustable docking (turn auto-docking off or set its speed limit), display modes and HUD scale, volume sliders, multiple save slots with autosave, and 19 achievements.
 
 ## Controls
 
@@ -116,19 +75,13 @@ Two control schemes are available (Settings > Controls) - the exact bindings for
 - **ENTER**: Select/confirm
 - **ESC**: Go back
 
-## Getting Started
+## Run from source
 
-### Option A: Download a build (recommended for players)
-
-Grab the latest packaged build for your OS from the [Releases page](https://github.com/yav9zb/Space-Trader/releases) - no Python installation required. Extract and run.
-
-### Option B: Run from source
-
-#### Prerequisites
+### Prerequisites
 - Python 3.13 (developed and tested against this version; earlier 3.x versions likely work but aren't verified)
 - pip
 
-#### Installation
+### Installation
 1. Clone the repository:
    ```bash
    git clone https://github.com/yav9zb/Space-Trader.git
@@ -205,6 +158,12 @@ Produces a standalone build in `dist/` (`Space Trader.app` on macOS, an exe + fo
 - **Achievements** (`src/achievements.py`): Conditions over saved story state; unlocks persist in `legacy.json`
 - **Logbook** (`src/story/logbook.py`): Content for the Logbook screen
 
+### Player Bases
+- **Base Entity** (`src/base_building/base_entity.py`): modules, power, production recipes, turrets, Service Bay and Trade Hub
+- **Base Manager** (`src/base_building/base_manager.py`): founding, saving, raids and ship servicing
+- **Trade Hub** (`src/base_building/trade.py`): selling a base's goods, with prices that sag as you sell
+- **Base Screen** (`src/states/base_construction_state.py`): the Build, Storage, Production and Trade tabs
+
 ### Ship Systems
 - **Upgrade System** (`src/upgrades/`): Ship improvement and enhancement systems
 - **Cloaking System** (`src/systems/cloaking_system.py`): Stealth mechanics
@@ -259,6 +218,8 @@ space_trader/
 │   ├── upgrades/        # Ship upgrade system
 │   ├── systems/         # Ship systems (cloak, repair, etc.)
 │   ├── docking/         # Docking mechanics
+│   ├── base_building/   # Player bases, raids and the trade hub
+│   ├── story/           # Campaign, dialogue and contacts
 │   ├── audio/           # Sound effects and music
 │   ├── difficulty/      # Difficulty levels
 │   ├── steam/           # Optional Steamworks scaffolding
@@ -266,7 +227,8 @@ space_trader/
 │   ├── settings.py      # Configuration management
 │   ├── paths.py         # Settings/saves/logs/assets path resolution
 │   └── universe.py      # Universe generation
-├── assets/              # Audio, icons (bundled into packaged builds)
+├── assets/              # Audio, fonts, icons (bundled into packaged builds)
+├── docs/screenshots/    # Images used in this README
 ├── tests/               # Unit tests (pytest)
 ├── scripts/             # Dev tooling (icon generation, debug saves)
 ├── spacetrader.spec     # PyInstaller build spec
@@ -280,14 +242,6 @@ per-player state, not project source; see `src/paths.py` for where they
 land in a packaged build).
 
 ## Gameplay Guide
-
-### Getting Started
-1. Launch the game and create a new game or load an existing save
-2. Pilot your ship through space (see Controls above for your scheme's keys)
-3. Each of the 5 station types has a distinct shape and color - approach one and dock when close and moving slowly
-4. Trade commodities for profit at the market when docked
-5. Accept missions from the mission board when docked for additional income
-6. Upgrade your ship at shipyards, research stations, and military bases when docked
 
 ### Combat
 - Enemy bandit ships (4 types: Scout, Fighter, Heavy, Boss) will attack on sight
@@ -314,11 +268,11 @@ land in a packaged build).
 
 ## Known Issues / Beta Notes
 
-- **No dedicated save-system test coverage** yet - save/load is stable in manual testing but not covered by the automated suite. See [SAVE_SYSTEM.md](SAVE_SYSTEM.md).
-- **Docking** - approaching a station at a safe speed docks automatically; the dock key is a manual shortcut. There is no setting yet to turn auto-docking off or adjust its sensitivity.
-- **Steam integration is unverified scaffolding**, not a tested integration - irrelevant unless you're building toward the Steam release; see [STEAM_RELEASE_CHECKLIST.md](STEAM_RELEASE_CHECKLIST.md).
-- **Windows/Linux builds are untested on real machines** - the GitHub Actions workflow (`.github/workflows/build.yml`) builds all three platforms on a tag push and they pass CI, but only the macOS build has been launched and played by hand.
-- Found something else? [Open an issue](https://github.com/yav9zb/Space-Trader/issues) - beta feedback is genuinely useful right now.
+- **Balance is still being tuned.** Prices, raid frequency and base production rates are first estimates. If something feels far too slow, too easy or too punishing, that is exactly the feedback that helps.
+- **Music is minimal.** There are sound effects for weapons, engines, docking and menus, plus short jingles for mission complete and game over, but no background music yet.
+- **Windows and Linux builds have had little real-world play** - see "Play it" above.
+- **Steam integration is unverified scaffolding**, not a tested integration. See [STEAM_RELEASE_CHECKLIST.md](STEAM_RELEASE_CHECKLIST.md).
+- Found something else? [Open an issue](https://github.com/yav9zb/Space-Trader/issues).
 
 ## License
 
